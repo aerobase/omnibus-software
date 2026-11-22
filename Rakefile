@@ -2,7 +2,7 @@ require "bundler/gem_tasks"
 require "omnibus-software"
 
 task :test do
-  OmnibusSoftware.verify!
+  load File.join(__dir__, "test/verify.rb")
 end
 
 task :fetch do

@@ -16,7 +16,6 @@
 
 require "pathname" unless defined?(Pathname)
 require "omnibus"
-require "highline"
 
 module OmnibusSoftware
   class << self
@@ -64,6 +63,7 @@ module OmnibusSoftware
     end
 
     def list
+      require "highline"
       Omnibus.logger.level = :fatal
       h = HighLine.new
       for_output = ["Name", "Default Version", "Source"]

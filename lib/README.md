@@ -6,7 +6,7 @@
 Ruby entry point for loading and fetching software definitions.
 ## Interface
 
-- `omnibus-software.rb:OmnibusSoftware.root/verify!/fetch/fetch_all/fetch_software/list` expose catalog helpers backed by Omnibus and HighLine.
+- `omnibus-software.rb:OmnibusSoftware.root/verify!/fetch/fetch_all/fetch_software/list` expose catalog helpers backed by Omnibus; only `list` loads HighLine for display formatting.
 - [omnibus-software](./omnibus-software/README.md) — Gem version constant.
 ## Invariants
 

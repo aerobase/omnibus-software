@@ -43,7 +43,9 @@ build do
 
   # pass version info into the build
   env["DELIV_CLI_VERSION"] = version
-  env["DELIV_CLI_GIT_SHA"] = Omnibus::Fetcher.resolve_version(version, source)
+  block "Resolve Delivery CLI revision" do
+    env["DELIV_CLI_GIT_SHA"] = Omnibus::Fetcher.resolve_version(version, source)
+  end
 
   if windows?
     copy "#{install_dir}/embedded/bin/ssleay32.dll", "#{install_dir}/embedded/bin/libssl32.dll"

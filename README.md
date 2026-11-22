@@ -14,7 +14,8 @@ This repository contains shared software descriptions, for use by any [Omnibus](
 
 This project is managed by the CHEF Release Engineering team. For more information on the Release Engineering team's contribution, triage, and release process, please consult the [CHEF Release Engineering OSS Management Guide](https://docs.google.com/a/opscode.com/document/d/1oJB0vZb_3bl7_ZU2YMDBkMFdL-EWplW1BJv_FXTUOzg/edit).
 
-**The main branch of this project corresponds to the main branch of omnibus!**
+This Aerobase fork pins its development/test bundle to Omnibus 9.0.24, matching
+the Aerobase package builders.
 
 ## Using Your Own Software Definitions
 
@@ -31,6 +32,20 @@ This repository is versioned and tagged using the `YY.MM.BUILD` to allow folks t
 For information on contributing to this project please see our [Contributing Documentation](https://github.com/chef/chef/blob/main/CONTRIBUTING.md)
 
 ### Run Linux Tests in Docker
+
+In the Aerobase workspace, use `make test-software` from the workspace root.
+It uses a working local bundle or an existing Aerobase build image (by default
+`aerobase-build:centos-arm64` or `centos-amd64` for the host architecture).
+Override with `SOFTWARE_TEST_RUNNER=local|docker` and `SOFTWARE_TEST_IMAGE`.
+The container path uses the image's installed bundle, mounts current source
+read-only, disables networking and removes the disposable container on exit.
+It does not build packages, install gems or operate installed services.
+Catalog validation loads every definition and tests Delivery CLI's deferred
+revision lookup; full platform builds remain separate.
+
+For a standalone checkout with Gemfile dependencies installed, use
+`bundle exec rake test`. The generic upstream CI setup below installs its own
+dependencies and also supports the optional style suite.
 
 Run `.expeditor/run_linux_tests.sh rake` in the ruby image of your choice.
 
@@ -120,6 +135,6 @@ Shared Omnibus software definitions, Ruby catalog helpers and internal source-mi
 - `internal_sources.rb:maybe_upload` issues HTTPS HEAD requests, invokes wget and curl, writes temporary files and uploads to ARTIFACTORY_REPO_URL using ARTIFACTORY_PASSWORD. Do not use the upload CLI as a read-only validation command.
 ## Verification
 
-From the `omnibus-software` repository root after installing the Gemfile dependencies: `bundle exec rake test` loads all software definitions; `bundle exec rake style` checks Ruby style. Full platform builds are separate and execute the build side effects above.
+From the workspace root: `make test-software` selects a local bundle or existing build image. From this repository with the Gemfile dependencies installed: `bundle exec rake test` runs `test/verify.rb` to load all definitions and check deferred revision resolution; `bundle exec rake style` checks Ruby style. Full platform builds are separate and execute the build side effects above.
 
 <!-- EGM_BLUEPRINT_END -->
