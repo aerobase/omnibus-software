@@ -16,7 +16,7 @@
 
 name "keycloak-server"
 
-default_version "26.8.2"
+default_version "26.8.3"
 skip_transitive_dependency_licensing true
 
 version "23.0.6" do
@@ -61,6 +61,10 @@ end
 
 version "26.8.2" do
   source md5: "e1be0d6582b1839b467dcd23642ea748"
+end
+
+version "26.8.3" do
+  source md5: "a888371b24f1a956f43d18776ea7cc97"
 end
 
 source url: "https://github.com/keycloak/keycloak/releases/download/#{version}/keycloak-#{version}.tar.gz"
