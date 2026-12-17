@@ -18,7 +18,10 @@ name "file-tail"
 default_version "1.2.0"
 
 license "Apache License, Version 2.0"
-license_file "https://github.com/flori/file-tail/blob/master/COPYING"
+# The license text from the installed gem, copied into project_dir by the
+# build below. The GitHub page URL failed to download in every package build,
+# and Omnibus then only warns and ships no text.
+license_file "COPYING"
 skip_transitive_dependency_licensing true
 
 dependency "ruby"
@@ -31,4 +34,8 @@ build do
       " --version '#{version}'" \
       " --bindir '#{install_dir}/embedded/bin'" \
       "  --no-document", env: env
+
+  # Omnibus collects license_file paths relative to project_dir right after
+  # this build (a component restored from the cache keeps its LICENSES/).
+  copy "#{install_dir}/embedded/lib/ruby/gems/*/gems/file-tail-#{version}/COPYING", "#{project_dir}/COPYING"
 end

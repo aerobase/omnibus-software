@@ -18,8 +18,9 @@ name "ncurses"
 default_version "6.4"
 
 license "MIT"
-license_file "http://invisible-island.net/ncurses/ncurses-license.html"
-license_file "http://invisible-island.net/ncurses/ncurses.faq.html"
+# The license text from the source tarball. The invisible-island.net pages
+# often fail to download, and Omnibus then only warns and ships no text.
+license_file "COPYING"
 skip_transitive_dependency_licensing true
 
 dependency "config_guess"
