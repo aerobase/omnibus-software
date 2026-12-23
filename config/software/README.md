@@ -139,7 +139,7 @@ Omnibus dependency catalog and package build recipes.
 - `zlib.rb:name` registers `zlib`.
 ## Invariants
 
-- `keycloak-server.rb:default_version` is 26.8.3; project overrides can select other registered versions. This catalog does not determine which dependencies every product ships.
+- `keycloak-server.rb:default_version` is 26.8.4; project overrides can select other registered versions. This catalog does not determine which dependencies every product ships.
 - `ruby.rb/openssl.rb/ncurses.rb:build` select platform/version-specific patches and compiler options; sources and checksums must correspond to the selected artifact.
 - `liblzma.rb/libossp-uuid.rb/pcre.rb/pkg-config-lite.rb:source` only select their HTTP mirror fallback when AEROBASE_HTTP_MIRROR_FALLBACKS equals 1.
 - `runit.rb:build` patches the default service directory and runs make check before copying tools.

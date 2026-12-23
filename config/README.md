@@ -11,7 +11,7 @@ Directory boundary for patches, software.
 ## Invariants
 
 - `config/software/ncurses.rb:build` gates these patches by platform/version; patch filenames and strip levels must match that caller. These are patch fragments, not standalone C/C++ headers.
-- `keycloak-server.rb:default_version` is 26.8.3; project overrides can select other registered versions. This catalog does not determine which dependencies every product ships.
+- `keycloak-server.rb:default_version` is 26.8.4; project overrides can select other registered versions. This catalog does not determine which dependencies every product ships.
 ## Side Effects
 
 - When applied by ncurses.rb, patches modify the extracted upstream build tree; patch files themselves perform no runtime I/O.
